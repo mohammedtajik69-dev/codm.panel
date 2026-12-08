@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CODM CP PANEL</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #101014;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 25px;
+}
+
+.panel {
+  background: #1c1c24;
+  border: 1px solid #ff3030;
+  border-radius: 18px;
+  padding: 25px;
+  max-width: 400px;
+  margin: 40px auto;
+}
+
+h1 {
+  color: #ff3030;
+}
+
+.balance {
+  font-size: 38px;
+  color: #ff3030;
+  margin: 25px;
+}
+
+input, select, button {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: none;
+  font-size: 16px;
+}
+
+button {
+  background: #e32636;
+  color: white;
+  font-weight: bold;
+}
+
+button:active {
+  background: #a00000;
+}
+
+#message {
+  color: #54e58b;
+}
+</style>
+</head>
+
+<body>
+
+<div class="panel">
+
+<h1>CODM PANEL</h1>
+
+<p>CP SIMULATOR</p>
+
+<div class="balance" id="cp">0 CP</div>
+
+<input id="uid" placeholder="Enter Player UID">
+
+<select id="amount">
+<option value="100">100 CP</option>
+<option value="500">500 CP</option>
+<option value="1000">1000 CP</option>
+<option value="5000">5000 CP</option>
+</select>
+
+<button onclick="addCP()">ADD CP</button>
+
+<p id="message"></p>
+
+</div>
+
+<script>
+let cp = 0;
+
+function addCP() {
+  let uid = document.getElementById("uid").value;
+
+  if (!uid) {
+    alert("Enter your UID!");
+    return;
+  }
+
+  let amount = Number(
+    document.getElementById("amount").value
+  );
+
+  cp += amount;
+
+  document.getElementById("cp").innerText =
+    cp.toLocaleString() + " CP";
+
+  document.getElementById("message").innerText =
+    "Simulation completed!";
+}
+</script>
+
+</body>
+</html>
